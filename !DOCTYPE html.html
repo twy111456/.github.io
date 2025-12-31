@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>温顺对渡渡的专属表白</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: "Microsoft YaHei", Arial, sans-serif;
+            overflow: hidden;
+            /* 蓝色小清新渐变背景 */
+            background: linear-gradient(120deg, #e0f7fa, #b2ebf2, #80deea);
+            min-height: 100vh;
+        }
+        /* 表白对话框样式 */
+        .love-dialog {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 18px 28px;
+            border-radius: 30px;
+            box-shadow: 0 6px 20px rgba(66, 165, 245, 0.3);
+            font-size: 17px;
+            color: #0288d1;
+            animation: float 3s ease-in-out infinite;
+            z-index: 1000;
+            max-width: 240px;
+            text-align: center;
+            backdrop-filter: blur(8px);
+            border: 1px solid #b3e5fc;
+        }
+        /* 对话框漂浮动画 */
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(2deg); }
+            50% { transform: translateY(-15px) rotate(-2deg); }
+            100% { transform: translateY(0) rotate(0deg); }
+        }
+        /* 爱心飘落特效 */
+        .heart {
+            position: absolute;
+            color: #42a5f5;
+            font-size: 20px;
+            opacity: 0.7;
+            animation: heartFall 8s linear infinite;
+            z-index: 500;
+        }
+        @keyframes heartFall {
+            0% { transform: translateY(-50px) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+        }
+        /* 页面标题 */
+        .main-title {
+            position: fixed;
+            top: 10%;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 36px;
+            color: #01579b;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            letter-spacing: 3px;
+            z-index: 100;
+        }
+    </style>
+</head>
+<body>
+    <div class="main-title">温顺 ❤️ 渡渡</div>
+
+    <!-- 背景音乐 -->
+    <audio id="bg-music" loop autoplay>
+        <!-- 替换为《老派约会之必要》的音乐链接，支持mp3/ogg格式 -->
+        <source src="https://example.com/old-date-necessary.mp3" type="audio/mpeg">
+        您的浏览器不支持音频播放
+    
+
+    <script>
+        // 表白文案库
+        const loveTexts = [
+            "温顺最喜欢渡渡啦！",
+            "渡渡是温顺的小幸运～",
+            "温顺超级超级爱渡渡！",
+            "眼里心里全是宝宝❤️",
+            "宝宝最可爱啦！",
+            "想和渡渡一直在一起～",
+            "温顺只偏爱渡渡一个！",
+            "渡渡就是温顺的全世界！",
+            "每天都喜欢宝宝多一点～",
+            "温顺永远爱渡渡！",
+	        "这是我们第一个跨年,但不会是最后一个！",
+	        "宝宝要永远开开心心,平安喜乐",
+	        "新的一年,要一直一直陪着我呀"
+        ];
+
+        // 生成随机位置
+        function getRandomPos() {
+            const x = Math.random() * (window.innerWidth - 300) + 50;
+            const y = Math.random() * (window.innerHeight - 200) + 50;
+            return { x, y };
+        }
+
+        // 创建表白对话框
+        function createDialog() {
+            const dialog = document.createElement("div");
+            dialog.className = "love-dialog";
+            // 随机选文案
+            const randomText = loveTexts[Math.floor(Math.random() * loveTexts.length)];
+            dialog.innerText = randomText;
+            // 随机位置
+            const pos = getRandomPos();
+            dialog.style.left = `${pos.x}px`;
+            dialog.style.top = `${pos.y}px`;
+            // 随机动画延迟
+            dialog.style.animationDelay = `${Math.random() * 2}s`;
+            // 添加到页面
+            document.body.appendChild(dialog);
+            // 3秒后渐隐移除
+            setTimeout(() => {
+                dialog.style.opacity = "0";
+                dialog.style.transition = "opacity 1s";
+                setTimeout(() => dialog.remove(), 1000);
+            }, 3000);
+        }
+
+        // 创建爱心飘落
+        function createHeart() {
+            const heart = document.createElement("div");
+            heart.className = "heart";
+            heart.innerText = "💙";
+            // 随机位置和大小
+            heart.style.left = `${Math.random() * 100}vw`;
+            heart.style.fontSize = `${15 + Math.random() * 20}px`;
+            heart.style.animationDelay = `${Math.random() * 5}s`;
+            document.body.appendChild(heart);
+            // 8秒后移除爱心
+            setTimeout(() => heart.remove(), 8000);
+        }
+
+        // 定时生成对话框和爱心
+        setInterval(createDialog, 700);
+        setInterval(createHeart, 400);
+
+        // 音乐播放控制（解决部分浏览器自动播放限制）
+        document.addEventListener('click', () => {
+            const music = document.getElementById('bg-music');
+            if (music.paused) {
+                music.play();
+            }
+        });
+    </script>
+</body>
+</html>
